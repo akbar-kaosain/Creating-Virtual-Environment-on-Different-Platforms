@@ -1,5 +1,4 @@
 # Creating-Virtual-Environment-on-Different-Platforms
-
 # Python Virtual Environment Setup with VS Code
 
 A simple and practical one-page guide to creating, using, and managing Python virtual environments on macOS, Windows, and Linux using VS Code.
@@ -129,17 +128,97 @@ It may look like:
 
 ---
 
-## Run using VS Code
+## Run Code in VS Code (Run Button)
 
-Click the ▶️ Run button.
+After creating your virtual environment, you must connect VS Code to it.
 
-VS Code may run:
+### Step 1: Select the correct Python interpreter
+
+1. Look at the bottom-right corner of VS Code  
+2. Click the Python version  
+3. Select the interpreter that includes `.venv`
+
+It will look like:
+
+```
+.venv (Python 3.x)
+```
+
+or:
+
+```
+/path/to/your/project/.venv/bin/python
+```
+
+On Windows:
+
+```
+.\.venv\Scripts\python.exe
+```
+
+---
+
+### Step 2: Run your Python file
+
+Open your file (for example `hello.py`) and click the ▶️ Run button.
+
+VS Code will run something like:
 
 ```
 /path/to/project/.venv/bin/python hello.py
 ```
 
-This means it is correctly using your virtual environment.
+---
+
+### Important Notes
+
+- The terminal may not show `(.venv)`
+- This is normal when using the Run button
+- What matters is the Python path includes `.venv`
+
+---
+
+### How to confirm it is working
+
+If you see:
+
+```
+/.../.venv/bin/python hello.py
+Hello World
+```
+
+Then your virtual environment is being used correctly.
+
+---
+
+### When to use terminal instead
+
+Use terminal when:
+- installing packages
+- debugging issues
+- running multiple commands
+
+---
+
+### Common mistake
+
+If VS Code runs:
+
+```
+/usr/bin/python hello.py
+```
+
+or
+
+```
+python hello.py
+```
+
+(without `.venv`)
+
+Then VS Code is using the wrong Python.
+
+Fix: re-select interpreter from bottom-right.
 
 ---
 
